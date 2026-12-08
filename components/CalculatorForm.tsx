@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { currentRates } from "@/data/rates";
 import type { NhsCalculatorPreset } from "@/content/types";
+import type { TeacherRegion } from "@/data/teachers-pay-scales";
 import { P11dCalculator, SickPayCalculator } from "@/components/BenefitCalculators";
 import {
   AnnualLeaveCalculator,
@@ -67,10 +68,12 @@ export default function CalculatorForm({
   kind,
   defaults,
   nhsPreset,
+  teacherRegion,
 }: {
   kind: CalculatorKind;
   defaults?: Record<string, number>;
   nhsPreset?: NhsCalculatorPreset;
+  teacherRegion?: TeacherRegion;
 }) {
   if (kind === "employer-ni") return <EmployerNiCalculator defaults={defaults} />;
   if (kind === "ir35") return <Ir35Calculator />;
@@ -81,7 +84,7 @@ export default function CalculatorForm({
   if (kind === "company-car-tax") return <CompanyCarTaxCalculator defaults={defaults} />;
   if (kind === "net-to-gross") return <NetToGrossCalculator />;
   if (kind === "take-home-pay") return <TakeHomePayCalculator />;
-  if (kind === "teachers-pay") return <TeacherPayCalculator />;
+  if (kind === "teachers-pay") return <TeacherPayCalculator initialRegion={teacherRegion} />;
   if (kind === "police-pay") return <PolicePayCalculator />;
   if (kind === "two-jobs-tax") return <TwoJobsTaxCalculator />;
   if (kind === "bradford-factor") return <BradfordFactorCalculator />;
@@ -393,7 +396,7 @@ function EmployerNiCalculator({ defaults }: { defaults?: Record<string, number> 
             <span>
               <span className="block font-medium text-ink">Apply Employment Allowance</span>
               <span className="mt-1 block text-ink/60">
-                Reduces employer NI by up to {wholeGbp.format(currentRates.employerNi.employmentAllowance)} per year for eligible employers.
+                Model the offset from up to {wholeGbp.format(currentRates.employerNi.employmentAllowance)} of unused allowance. It is shared across the employer’s eligible payroll, not granted per employee.
               </span>
             </span>
           </label>
@@ -422,6 +425,7 @@ function EmployerNiCalculator({ defaults }: { defaults?: Record<string, number> 
                     key={item}
                     type="button"
                     onClick={() => setPeriod(item)}
+                    aria-pressed={period === item}
                     className={`rounded-lg px-3 py-1.5 font-medium transition-colors ${
                       period === item
                         ? "bg-accent-strong text-white shadow-sm"
@@ -438,20 +442,34 @@ function EmployerNiCalculator({ defaults }: { defaults?: Record<string, number> 
               <p className="tabular safe-number font-semibold text-accent-strong">
                 {gbp.format(calculation.displayNi)}
               </p>
-              <p className="mt-2 text-sm text-ink/60">{periodLabels[period]}</p>
+              <p className="mt-2 text-sm text-ink/60">
+                {applyAllowance ? "After modelled allowance" : "Before allowance"} · {periodLabels[period]}{period !== "annual" ? " (annualised estimate)" : ""}
+              </p>
             </div>
 
+            <dl className="mt-5 grid gap-3 sm:grid-cols-3">
+              <div className="min-w-0 rounded-xl border border-ink/10 bg-white p-4">
+                <dt className="text-xs uppercase tracking-wide text-ink/55">NI before allowance</dt>
+                <dd className="tabular mt-1 break-words text-lg font-semibold text-ink">{gbp.format(calculation.displayRawNi)}</dd>
+              </div>
+              <div className="min-w-0 rounded-xl border border-ink/10 bg-white p-4">
+                <dt className="text-xs uppercase tracking-wide text-ink/55">Employment Allowance applied</dt>
+                <dd className="tabular mt-1 break-words text-lg font-semibold text-ink">{gbp.format(calculation.displaySaving)}</dd>
+              </div>
+              <div className="min-w-0 rounded-xl border border-accent-strong/20 bg-accent/[0.06] p-4">
+                <dt className="text-xs uppercase tracking-wide text-ink/55">NI after allowance</dt>
+                <dd className="tabular mt-1 break-words text-lg font-semibold text-accent-strong">{gbp.format(calculation.displayNi)}</dd>
+              </div>
+            </dl>
             {applyAllowance && (
-              <dl className="mt-5 grid gap-3 sm:grid-cols-2">
-                <div className="min-w-0 rounded-xl border border-ink/10 bg-white p-4">
-                  <dt className="text-xs uppercase tracking-widest text-ink/55">Before allowance</dt>
-                  <dd className="tabular mt-1 break-words text-lg font-semibold text-ink">{gbp.format(calculation.displayRawNi)}</dd>
-                </div>
-                <div className="min-w-0 rounded-xl border border-accent-strong/20 bg-accent/[0.06] p-4">
-                  <dt className="text-xs uppercase tracking-widest text-ink/55">Allowance saving</dt>
-                  <dd className="tabular mt-1 break-words text-lg font-semibold text-accent-strong">{gbp.format(calculation.displaySaving)}</dd>
-                </div>
-              </dl>
+              <p className="mt-3 text-xs leading-relaxed text-ink/65">
+                This scenario assumes the full annual allowance is still available and the employer and NI liability qualify. If other payroll has already used some or all of it, only the remainder can offset eligible NI.
+              </p>
+            )}
+            {period !== "annual" && (
+              <p className="mt-2 text-xs leading-relaxed text-ink/65">
+                {period === "monthly" ? "Monthly figures divide annual amounts by 12" : "Weekly figures divide annual amounts by 52"}. Payroll normally applies the threshold for each pay period and may produce a different figure.
+              </p>
             )}
           </section>
 
@@ -460,7 +478,7 @@ function EmployerNiCalculator({ defaults }: { defaults?: Record<string, number> 
             className="card flex items-center justify-between gap-4 bg-white p-4 text-sm font-semibold shadow-sm transition-colors hover:border-accent-strong"
           >
             <span>
-              You will pay {gbp.format(calculation.payableNi)} in employer NI. See the full employment cost.
+              See the full employment cost, including employer NI and pension.
             </span>
             <span aria-hidden="true" className="text-xl text-accent-strong">›</span>
           </a>
@@ -473,14 +491,14 @@ function EmployerNiCalculator({ defaults }: { defaults?: Record<string, number> 
           <p className="tabular safe-number-md mt-2 font-semibold text-accent-strong">
             {gbp.format(calculation.totalEmploymentCost)}
           </p>
-          <p className="mt-1 text-sm text-ink/60">Salary plus employer NI after selected allowance</p>
+          <p className="mt-1 text-sm text-ink/60">Annual salary plus NI after the modelled allowance. Excludes pension and benefits.</p>
         </div>
         <div className="card number-box min-w-0 bg-white p-6 shadow-sm">
           <p className="text-sm text-ink/60">NI savings</p>
           <p className="tabular safe-number-md mt-2 font-semibold text-accent-strong">
             {gbp.format(calculation.allowanceSaving)}
           </p>
-          <p className="mt-1 text-sm text-ink/60">From Employment Allowance</p>
+          <p className="mt-1 text-sm text-ink/60">Annual offset modelled for this estimate</p>
         </div>
       </section>
 
@@ -561,12 +579,12 @@ function EmployerNiCalculator({ defaults }: { defaults?: Record<string, number> 
           <div>
             <p className="text-xs font-semibold uppercase tracking-widest text-ink/60">Your calculation</p>
             <p className="mt-2 leading-relaxed text-ink/75">
-              ({gbp.format(calculation.salary)} - {gbp.format(calculation.threshold)}) × 15% = {gbp.format(calculation.rawNi)} per year
-              {applyAllowance && `, then minus ${gbp.format(calculation.allowanceSaving)} Employment Allowance saving = ${gbp.format(calculation.payableNi)} payable`}.
+              {gbp.format(calculation.taxableEarnings)} of annual salary is above the selected threshold. At 15%, that is {gbp.format(calculation.rawNi)} a year before allowance
+              {applyAllowance && `; the modelled ${gbp.format(calculation.allowanceSaving)} offset leaves ${gbp.format(calculation.payableNi)}`}.
             </p>
           </div>
           <p className="text-xs leading-relaxed text-ink/60">
-            This is an estimate for planning. Payroll software should apply the exact pay-period rules, NI category letter and Employment Allowance eligibility for the employer.
+            Use this estimate for budgeting. For actual payroll, use the employee’s NI category, HMRC’s pay-period rules and any unused Employment Allowance the employer can claim.
           </p>
         </div>
       </details>

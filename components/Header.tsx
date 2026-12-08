@@ -1,10 +1,13 @@
 import Link from "next/link";
 
 const NAV = [
-  { href: "/#calculators", label: "Calculators" },
-  { href: "/#featured", label: "Most used" },
-  { href: "/guides", label: "Guides" },
-  { href: "/about", label: "About" },
+  { href: "/employer-ni-calculator/", label: "Employer NI" },
+  { href: "/employee-cost-calculator/", label: "Employee Cost" },
+  { href: "/workplace-pension-calculator/", label: "Workplace Pension" },
+  { href: "/pro-rata-calculator/", label: "Pro Rata Pay" },
+  { href: "/#calculators", label: "All tools" },
+  { href: "/guides/", label: "Guides" },
+  { href: "/about/", label: "About" },
 ];
 
 export default function Header() {
@@ -21,7 +24,7 @@ export default function Header() {
           />
         </Link>
 
-        <details className="group relative md:hidden">
+        <details className="group relative lg:hidden">
           <summary className="cursor-pointer list-none rounded-lg border border-ink/15 px-3 py-1.5 text-sm font-medium">
             Menu
           </summary>
@@ -38,9 +41,9 @@ export default function Header() {
           </nav>
         </details>
 
-        <nav aria-label="Main" className="hidden items-center gap-7 md:flex">
+        <nav aria-label="Main" className="hidden items-center gap-5 lg:flex">
           {NAV.map((item) => (
-            <Link key={item.href} href={item.href} className="text-sm font-medium text-ink/80 hover:text-ink">
+            <Link key={item.href} href={item.href} className="whitespace-nowrap text-sm font-medium text-ink/80 hover:text-ink">
               {item.label}
             </Link>
           ))}

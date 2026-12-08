@@ -4,14 +4,14 @@ export default calculator({
   type: "calculator",
   slug: "employer-ni-calculator",
   kind: "employer-ni",
-  title: "Employer NI Calculator UK 2026/27",
+  title: "Employer NI Calculator 2026/27: 15% Above £5,000",
   metaDescription:
-    "Employers NI calculator for 2026/27. Calculate employer National Insurance, monthly NIC and salary-plus-NI cost at 15% above the £5,000 threshold.",
-  h1: "Employers NI Calculator",
+    "Estimate 2026/27 employer National Insurance at 15% above £5,000. See annual and monthly equivalents, Employment Allowance and salary-plus-NI cost.",
+  h1: "Employer National Insurance Calculator",
   intro:
-    "Use this **Employer NI calculator** to estimate the Class 1 secondary National Insurance a UK employer pays on top of an employee's salary in 2026/27. Enter the annual gross salary and the tool shows the annual employer NIC, the monthly equivalent and the total salary plus employer NI cost. The estimate uses the GOV.UK 2026/27 employer NI rate of **15% above the £5,000 secondary threshold** for a standard employee, before any Employment Allowance is applied.",
+    "Use this **Employer NI calculator** to estimate the Class 1 secondary National Insurance a UK employer pays on top of an employee's salary in 2026/27. Enter the annual gross salary and the tool shows the annual employer NIC, the monthly equivalent and the total salary plus employer NI cost. The standard 2026/27 rate is **15% above £5,000**. Compare employer NI before and after a modelled Employment Allowance offset.",
   formulaExplainer:
-    "This calculator uses the standard annual employer National Insurance formula for a category A employee in the 2026/27 tax year. It is designed for budgeting, comparing salaries and checking the broad payroll cost before you run the exact pay-period calculation in payroll software.\n\n:::callout info\nEmployer NI = **max(annual gross salary − £5,000, 0) × 15%**. The £5,000 figure is the annual secondary threshold and the 15% rate applies to earnings above it for standard employees in 2026/27.\n:::\n\nThe result is shown before Employment Allowance because that allowance belongs to the employer's whole annual NI bill, not to one employee. If the employee is under 21, an apprentice under 25, a qualifying veteran, or a Freeport or Investment Zone employee, different upper secondary thresholds can reduce the employer NI due.",
+    "This calculator uses the standard annual employer National Insurance formula for a category A employee in the 2026/27 tax year. It is designed for budgeting, comparing salaries and checking the broad payroll cost before you run the exact pay-period calculation in payroll software.\n\n:::callout info\nEmployer NI = **max(annual gross salary − £5,000, 0) × 15%**. The £5,000 figure is the annual secondary threshold and the 15% rate applies to earnings above it for standard employees in 2026/27.\n:::\n\nThe standard formula gives NI before allowance. With the toggle on, the calculator models an offset up to the available £10,500 annual allowance and shows the estimated NI remaining. The allowance is shared across eligible employer payroll liabilities, not assigned per employee. The toggle assumes the full allowance is unused; in practice, only any remainder is available. If the employee is under 21, an apprentice under 25, a qualifying veteran, or a Freeport or Investment Zone employee, different upper secondary thresholds can reduce the employer NI due.",
   howToSteps: [
     {
       name: "Enter the gross salary",
@@ -27,11 +27,11 @@ export default calculator({
     },
     {
       name: "Check the monthly cost",
-      text: "Use the monthly figure to budget cash flow, but remember payroll software applies thresholds by pay period for most employees.",
+      text: "The Monthly tab displays the annual estimate divided by 12. It is not a monthly payroll calculation, which usually applies the £417 secondary threshold to each month’s earnings.",
     },
     {
-      name: "Add salary and NI together",
-      text: "The total salary plus NI figure shows the minimum employment cost before pension, benefits, levy costs or overheads.",
+      name: "Check the employment cost",
+      text: "The annual total combines gross salary and the modelled employer NI. It excludes pension contributions, benefits, levies and overheads.",
     },
   ],
   sections: [
@@ -51,9 +51,9 @@ export default calculator({
         "The examples below use the standard 2026/27 formula before Employment Allowance. They show why employer NIC matters most once pay moves beyond the £5,000 threshold. On a £20,000 salary, the employer pays NI on £15,000 of earnings. On a £50,000 salary, the liable earnings rise to £45,000. The total cost column includes salary plus employer NI only, so add workplace pension contributions separately when you need a fully loaded employment cost.\n\n:::table\n| Annual salary | Employer NI at 15% above £5,000 | Monthly employer NI | Salary plus employer NI |\n|---|---|---|---|\n| £20,000 | £2,250 | £187.50 | £22,250 |\n| £30,000 | £3,750 | £312.50 | £33,750 |\n| £40,000 | £5,250 | £437.50 | £45,250 |\n| £50,000 | £6,750 | £562.50 | £56,750 |\n| £75,000 | £10,500 | £875.00 | £85,500 |\n| £100,000 | £14,250 | £1,187.50 | £114,250 |\n:::",
     },
     {
-      heading: "Employment Allowance and why this result is before allowance",
+      heading: "How the Employment Allowance toggle works",
       body:
-        "The **Employment Allowance** can reduce an eligible employer's annual National Insurance bill by up to **£10,500** in 2026/27. It is claimed against the employer's total Class 1 secondary NI liability, not attached to a single salary. That is why this calculator shows the before-allowance cost for one employee. A small employer may have the actual cash payment to HMRC reduced to zero until the allowance is used up, while a larger payroll may use the allowance quickly and then pay employer NI in full for the rest of the tax year.",
+        "The **Employment Allowance** can reduce an eligible employer's annual National Insurance bill by up to **£10,500** in 2026/27. It is claimed against the employer's total Class 1 secondary NI liability, not attached to a single salary. The toggle lets you compare NI before allowance, the offset applied in the example, and NI after allowance. Switching it on assumes the employer is eligible and the full £10,500 is still unused. If you have already used part of the allowance elsewhere in your payroll, your actual offset cannot exceed what remains. A small employer may have the actual cash payment to HMRC reduced to zero until the allowance is used up, while a larger payroll may use the allowance quickly and then pay employer NI in full for the rest of the tax year.",
     },
     {
       heading: "Under-21 employees, apprentices and special NI categories",
@@ -78,7 +78,7 @@ export default calculator({
     {
       heading: "Summary: use the Employer NI calculator",
       body:
-        "Enter the annual gross salary to estimate the employer's National Insurance for a standard UK employee in 2026/27. The calculator applies **15% above the £5,000 secondary threshold**, then shows the annual amount, monthly equivalent and total salary plus NI cost. Use the result as a quick hiring or budgeting estimate, then check Employment Allowance, pension contributions and any special NI category before treating the figure as the final payroll liability.",
+        "Enter the annual gross salary to estimate the employer's National Insurance for a standard UK employee in 2026/27. The calculator applies **15% above the £5,000 secondary threshold**, then shows the annual amount, monthly equivalent and total salary plus NI cost. Use the allowance toggle only to model the effect of an eligible, unused employer-wide allowance. Use the result as a quick hiring or budgeting estimate, then check Employment Allowance, pension contributions and any special NI category before treating the figure as the final payroll liability.",
     },
   ],
   inlineWidgets: [
@@ -116,7 +116,7 @@ export default calculator({
     {
       question: "How much employer NI is due on a £30,000 salary?",
       answer:
-        "On a £30,000 salary, standard employer NI is £3,750 per year: £30,000 minus the £5,000 threshold leaves £25,000, then £25,000 multiplied by 15% equals £3,750. The monthly equivalent is £312.50.",
+        "On a £30,000 salary, standard employer NI is £3,750 per year: £30,000 minus the £5,000 threshold leaves £25,000, then £25,000 multiplied by 15% equals £3,750. The annualised monthly equivalent is £312.50 before any Employment Allowance. For actual monthly payroll, HMRC uses a £417 secondary threshold per pay period.",
     },
     {
       question: "Does employer NI apply to bonuses and overtime?",
@@ -126,7 +126,7 @@ export default calculator({
     {
       question: "Does Employment Allowance reduce this calculator result?",
       answer:
-        "Not directly. The calculator shows employer NI before Employment Allowance because the allowance is claimed against the employer's total annual NI bill. Eligible employers can reduce that total bill by up to £10,500 in 2026/27.",
+        "Yes, if you switch on Apply Employment Allowance. The calculator models an offset from the full unused annual allowance of up to £10,500, then shows the remaining NI. This is an employer-wide allowance, not a per-employee entitlement, and any amount already used across payroll is no longer available.",
     },
     {
       question: "Do employers pay NI for under-21s and apprentices?",
@@ -144,6 +144,10 @@ export default calculator({
     "employer-ni-rates-2026-27",
     "employee-cost-calculator",
     "salary-sacrifice-pension-calculator",
+  ],
+  sources: [
+    { label: "HMRC — Rates and thresholds for employers 2026/27", url: "https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027" },
+    { label: "HMRC — Employment Allowance", url: "https://www.gov.uk/claim-employment-allowance" },
   ],
   defaults: {
     annualSalary: 30000,

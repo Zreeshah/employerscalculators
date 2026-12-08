@@ -54,7 +54,7 @@ export default calculator({
     },
     {
       heading: "Summary: how to use this employee cost calculator",
-      body: "Enter the gross salary to read off the three components and the total employment cost. Adjust for the Employment Allowance if the business is eligible, then add the discretionary on-costs for a full all-in figure. The employer NI calculator and the workplace pension calculator are useful companions for a deeper look at each line.",
+      body: "Enter the gross salary to read off the three components and the total employment cost. Adjust for the Employment Allowance if the business is eligible, then add the discretionary on-costs for a full all-in figure. Use the [Employer NI calculator](/employer-ni-calculator/) to check NI by employee category and the [Workplace Pension calculator](/workplace-pension-calculator/) to compare pension contributions. To add this tool to your own site, [preview and copy the Employee Cost embed](/embed/#employee-cost-calculator).",
     },
     {
       "heading": "Headcount planning: one employee versus a team",
