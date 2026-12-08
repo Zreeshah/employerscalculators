@@ -410,7 +410,7 @@ const createScotlandBandContent = (band: string, config: ScotlandBandConfig): Ca
       },
       {
         heading: "Scottish Income Tax and NI",
-        body: `Scottish residents use S-prefix tax codes. The 2026/27 Scottish bands are 19% starter (\u00a32,306), 20% basic (\u00a311,211), 21% intermediate (\u00a317,527), 42% higher (above \u00a331,044 of taxable income) and 47% top rate (above \u00a3125,140 of taxable income). The additional rate is 48% above \u00a3150,000. Employee National Insurance uses the same UK-wide thresholds: 8% on \u00a312,570\u2013\u00a350,270 and 2% above. Use the [take-home pay calculator](/take-home-pay-calculator/) for a full gross-to-net comparison.`,
+        body: `Scottish residents use S-prefix tax codes. For 2026/27, the rates on income after any Personal Allowance are 19% to £3,967, 20% to £16,956, 21% to £31,092, 42% to £62,430, 45% to £125,140 and 48% above that. The Personal Allowance tapers above £100,000. Employee National Insurance uses the same UK-wide thresholds: 8% on \u00a312,570\u2013\u00a350,270 and 2% above. Use the [take-home pay calculator](/take-home-pay-calculator/) for a full gross-to-net comparison.`,
       },
       {
         heading: `NHS pension at Band ${band} in Scotland`,

@@ -640,3 +640,32 @@ test("annual leave supports enhanced entitlement and custom leave year", () => {
   assert.ok(Math.abs(result.remainingAfterBooked - 1.2083) < 0.01);
   assert.equal(result.availableByYearEnd, 5);
 });
+
+test("NHS England and Wales use the 45% income tax rate only above £125,140", () => {
+  const benchmarks = [
+    [0, 0],
+    [100000, 27432],
+    [112570, 34974],
+    [116760, 37488],
+    [125139, 42515.4],
+    [125140, 42516],
+    [125141, 42516.45],
+    [130000, 44703],
+  ] as const;
+  for (const nation of ["england", "wales"] as const) {
+    const band9Top = calculateNhsSalary({ nation, band: "9", stepIndex: 2, inPension: false }).totalGross;
+    for (const [pay, expectedTax] of benchmarks) {
+      const result = calculateNhsSalary({ nation, band: "9", stepIndex: 2, inPension: false, payRisePercent: (pay / band9Top - 1) * 100 });
+      assert.equal(Math.round(result.incomeTax * 100) / 100, expectedTax, `${nation} at £${pay}`);
+    }
+  }
+});
+
+test("NHS Band 9 uses pay after the pension contribution for the tax bands", () => {
+  const settings = { nation: "england", band: "9", stepIndex: 2 } as const;
+  const optedOut = calculateNhsSalary({ ...settings, inPension: false });
+  const optedIn = calculateNhsSalary({ ...settings, inPension: true });
+  assert.equal(Math.round(optedOut.incomeTax * 100) / 100, 44605.35);
+  assert.equal(Math.round(optedOut.monthlyTakeHome * 100) / 100, 6714.28);
+  assert.ok(Math.abs(optedIn.incomeTax - 35568.075) < 0.00001);
+});
