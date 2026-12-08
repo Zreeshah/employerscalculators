@@ -78,7 +78,8 @@ export const simplePages: SimplePageContent[] = [
       "Estimates, not advice. Results are estimates based on the published 2026/27 UK rates and standard assumptions. They do not constitute financial, tax, legal or employment advice, and they do not replace your payroll software, accountant or HMRC guidance.",
       "Accuracy. We source every figure from GOV.UK and review rates each tax year, but we cannot guarantee that every result is correct for your specific circumstances. Verify figures against GOV.UK before making payroll, hiring or contractual decisions.",
       "Liability. To the extent permitted by law, we accept no liability for loss arising from reliance on calculations on this site.",
-      "Acceptable use. You may use the calculators freely for personal and business purposes. Do not scrape, misrepresent the results as official HMRC figures, or embed the tools without permission (embed licensing is coming — see the contact page).",
+      "Acceptable use. You may use the calculators freely for personal and business purposes. Do not scrape the site or present the calculators or their results as official HMRC tools or figures.",
+      "Embedding. You may use the official snippets provided on our Embeds page on commercial and non-commercial websites, free of charge and without separate permission. The credit link below the widget is optional. Other forms of embedding still require permission.",
     ],
   }),
 ];

@@ -1,3 +1,5 @@
+import { incomeTaxRuk } from "./calculators.ts";
+
 export type NhsNation = "england" | "scotland" | "wales";
 
 export interface NhsBandScale { band: string; steps: number[] }
@@ -115,6 +117,15 @@ function progressiveTax(taxable: number, bands: { width: number | null; rate: nu
   return tax;
 }
 
+function calculateScottishIncomeTax(adjustedNetIncome: number) {
+  const personalAllowance = Math.max(0, 12570 - Math.max(0, adjustedNetIncome - 100000) / 2);
+  const taxableIncome = Math.max(0, adjustedNetIncome - personalAllowance);
+  return progressiveTax(taxableIncome, [
+    { width: 3967, rate: 0.19 }, { width: 12989, rate: 0.2 }, { width: 14136, rate: 0.21 },
+    { width: 31338, rate: 0.42 }, { width: 62710, rate: 0.45 }, { width: null, rate: 0.48 },
+  ]);
+}
+
 export function calculateNhsSalary(input: NhsSalaryInput): NhsSalaryResult {
   const config = NHS_REGIONS[input.nation];
   const bandScale = config.bands.find((item) => item.band === input.band) ?? config.bands[0];
@@ -136,16 +147,9 @@ export function calculateNhsSalary(input: NhsSalaryInput): NhsSalaryResult {
   const pensionRate = input.inPension === false ? 0 : (config.pensionTiers.find((tier) => tier.upTo === null || pensionablePay <= tier.upTo)?.rate ?? 0);
   const pensionContribution = pensionablePay * pensionRate;
   const adjustedNetIncome = totalGross - pensionContribution;
-  const personalAllowance = Math.max(0, 12570 - Math.max(0, adjustedNetIncome - 100000) / 2);
-  const taxableIncome = Math.max(0, adjustedNetIncome - personalAllowance);
   const incomeTax = input.nation === "scotland"
-    ? progressiveTax(taxableIncome, [
-        { width: 3967, rate: 0.19 }, { width: 12989, rate: 0.2 }, { width: 14136, rate: 0.21 },
-        { width: 31338, rate: 0.42 }, { width: 62710, rate: 0.45 }, { width: null, rate: 0.48 },
-      ])
-    : progressiveTax(taxableIncome, [
-        { width: 37700, rate: 0.2 }, { width: 74870, rate: 0.4 }, { width: null, rate: 0.45 },
-      ]);
+    ? calculateScottishIncomeTax(adjustedNetIncome)
+    : incomeTaxRuk(adjustedNetIncome);
   const mainNiEarnings = Math.max(0, Math.min(totalGross, 50270) - 12570);
   const upperNiEarnings = Math.max(0, totalGross - 50270);
   const employeeNi = mainNiEarnings * 0.08 + upperNiEarnings * 0.02;
