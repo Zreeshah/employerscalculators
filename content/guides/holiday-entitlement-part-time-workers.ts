@@ -16,7 +16,7 @@ export default guide({
   sections: [
     {
       heading: "Classify the working pattern before calculating leave",
-      body: "Start with the contract and actual pattern. A worker on the same two or three days each week has a **fixed-days pattern**. Someone with regular weekly hours but unequal shift lengths is usually clearer to manage in **fixed hours**. The statutory 12.07% accrual method is for workers who meet the legal definition of an **irregular-hours worker** or **part-year worker**, not simply anyone labelled casual or part-time.\n\nGOV.UK's holiday entitlement guidance explains these categories and ACAS provides practical advice on calculating and recording leave. If the label and reality conflict, base the calculation on the real arrangement and seek advice before changing method.",
+      body: "Start with the contract and actual pattern. A worker on the same two or three days each week has a **fixed-days pattern**. Someone with regular weekly hours but unequal shift lengths is usually clearer to manage in **fixed hours**. The statutory 12.07% accrual method is for workers who meet the legal definition of an **irregular-hours worker** or **part-year worker**, not simply anyone labelled casual or part-time.\n\nGOV.UK's holiday entitlement guidance explains these categories and ACAS provides practical advice on calculating and recording leave. If the label and reality conflict, base the calculation on the real arrangement and seek advice before changing method.\n\nIf you also need to convert a full-time salary to contracted hours, use the [Pro Rata Pay calculator](/pro-rata-calculator/). It estimates pay rather than holiday entitlement.",
     },
     {
       heading: "Fixed days each week: multiply by 5.6",

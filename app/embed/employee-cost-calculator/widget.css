@@ -1,0 +1,4 @@
+/* Keep the shared site chrome on normal pages, including the public embed hub. */
+body:has([data-embed-view]) > :is(header, footer) {
+  display: none;
+}

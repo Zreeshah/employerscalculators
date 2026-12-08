@@ -94,7 +94,16 @@ export default async function SlugPage({ params }: SlugPageProps) {
         </header>
 
         {/* Calculator first, above the fold and above any prose */}
-        <CalculatorShell kind={calc.kind} defaults={calc.defaults} nhsPreset={calc.nhsPreset} />
+        <CalculatorShell
+          kind={calc.kind}
+          defaults={calc.defaults}
+          nhsPreset={calc.nhsPreset}
+          teacherRegion={
+            slug === "teachers-pay-scale-scotland" ? "scotland"
+              : slug === "teachers-pay-scale-wales" ? "wales"
+              : undefined
+          }
+        />
 
         <div className="text-lg leading-relaxed">
           <Prose text={calc.intro} />

@@ -64,6 +64,19 @@ test("employer NI category thresholds reduce liability for qualifying workers", 
   assert.equal(employerNiForCategory(30000, "freeport"), 750);
 });
 
+test("employer NI benchmark annual and annualised monthly figures", () => {
+  const standard = employerNiWithAllowance(30_000, "standard");
+  assert.deepEqual(standard, { rawNi: 3_750, allowanceSaving: 0, payableNi: 3_750 });
+  assert.equal(standard.payableNi / 12, 312.5);
+  assert.deepEqual(employerNiWithAllowance(5_000, "standard", true), {
+    rawNi: 0,
+    allowanceSaving: 0,
+    payableNi: 0,
+  });
+  assert.equal((employerNiWithAllowance(60_000, "apprentice").payableNi / 12).toFixed(2), "121.63");
+  assert.equal(employerNiWithAllowance(100_000, "standard", true).payableNi / 12, 312.5);
+});
+
 test("employment allowance offsets employer NI up to the annual cap", () => {
   assert.deepEqual(employerNiWithAllowance(30000, "standard", true), {
     rawNi: 3750,

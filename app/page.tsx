@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import FeatureCard from "@/components/FeatureCard";
-import { ICONS, type IconKey } from "@/components/icons";
+import { ICONS } from "@/components/icons";
 import { calculatorBySlug, calculatorGroups } from "@/content/calculators";
 import { calculatorIconMap } from "@/content/calculatorIcons";
 import { allGuides } from "@/content/guides";
@@ -10,21 +10,27 @@ import { pageMetadata, SITE_NAME } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: `Free UK Payroll Calculators 2026/27`,
   description:
-    "Free UK payroll calculators for 2026/27 on official HMRC rates: pro rata, employer NI, SSP, SMP, pensions, IR35 and NHS pay bands. No sign-up.",
+    "Free UK payroll calculators for 2026/27: employer National Insurance, total employee cost, workplace pensions and pro rata pay. No sign-up.",
   path: "/",
 });
 
 const trustPoints = [
   "Built on official 2026/27 HMRC rates",
-  "Every figure sourced to GOV.UK",
+  "Rates and assumptions linked to official sources",
   "Free forever — no sign-up, no email",
 ];
 
-// Six featured calculators that surface as big cards on the homepage
-const featuredSlugs = Object.entries(calculatorIconMap)
-  .filter(([, v]) => v.featured)
-  .map(([slug]) => slug)
-  .filter((slug) => calculatorBySlug.has(slug));
+const prioritySlugs = [
+  "employer-ni-calculator",
+  "employee-cost-calculator",
+  "workplace-pension-calculator",
+  "pro-rata-calculator",
+];
+
+const featuredSlugs = [...new Set([
+  ...prioritySlugs,
+  ...Object.keys(calculatorIconMap).filter((slug) => calculatorIconMap[slug].featured),
+])].filter((slug) => calculatorBySlug.has(slug));
 
 function CheckIcon() {
   return (
@@ -78,9 +84,9 @@ export default function HomePage() {
             Free UK payroll &amp; employment calculators
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink/70">
-            Fast, accurate calculators for employers, payroll teams and employees — pro rata pay,
-            employer National Insurance, statutory sick and maternity pay, pensions, IR35 and NHS pay
-            bands. Every calculator runs on the official 2026/27 HMRC rates and thresholds.
+            Work out employer National Insurance, the full cost of hiring, workplace pension
+            contributions and pro rata salary. Then check statutory pay, holiday entitlement
+            or sector pay scales with our free UK payroll tools.
           </p>
           <ul className="mt-6 space-y-2.5">
             {trustPoints.map((point) => (
@@ -92,21 +98,24 @@ export default function HomePage() {
           </ul>
           <div className="mt-7 flex flex-wrap gap-3">
             <Link
-              href="/#featured"
+              href="/employee-cost-calculator/"
               className="inline-flex items-center gap-2 rounded-lg bg-accent-strong px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-deep"
             >
-              See the most used
+              Calculate employee cost
               <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M4 10h12M11 5l5 5-5 5" />
               </svg>
             </Link>
             <Link
-              href="/methodology"
+              href="/employer-ni-calculator/"
               className="inline-flex items-center gap-2 rounded-lg border border-ink/15 px-5 py-2.5 text-sm font-semibold text-ink hover:border-ink/30"
             >
-              Our methodology
+              Calculate employer NI
             </Link>
           </div>
+          <p className="mt-4 text-sm text-ink/65">
+            See how we check our <Link className="font-medium text-accent-strong underline" href="/methodology/">rates and calculations</Link>.
+          </p>
         </div>
 
         {/* Logo hero panel */}
@@ -120,11 +129,11 @@ export default function HomePage() {
           />
           <div className="mt-6 grid grid-cols-3 gap-4 border-t border-ink/10 pt-6 text-center">
             <div>
-              <p className="text-2xl font-bold tabular">29+</p>
+              <p className="text-2xl font-bold tabular">{calculatorBySlug.size}</p>
               <p className="text-xs text-ink/60">calculators</p>
             </div>
             <div>
-              <p className="text-2xl font-bold tabular">9</p>
+              <p className="text-2xl font-bold tabular">{allGuides.length}</p>
               <p className="text-xs text-ink/60">in-depth guides</p>
             </div>
             <div>
@@ -139,10 +148,13 @@ export default function HomePage() {
       <section id="featured" aria-labelledby="featured-heading" className="mt-20">
         <div className="text-center">
           <h2 id="featured-heading" className="text-3xl font-semibold tracking-tight sm:text-4xl">
-            Most Used Calculators
+            Popular Payroll & Employment Calculators
           </h2>
           <p className="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-ink/65">
-            The tools UK employers reach for most. Updated for 2026/27.
+            Start with payroll budgets, pension contributions and part-time pay.
+          </p>
+          <p className="mt-2 text-sm leading-relaxed text-ink/70">
+            Hiring or budgeting for payroll? Check <Link className="font-medium text-accent-strong underline" href="/guides/employment-allowance-guide/">Employment Allowance eligibility</Link> before applying the relief.
           </p>
         </div>
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
